@@ -1,0 +1,67 @@
+[base]
+type = ml-easy-job
+
+[resource]
+usergroup = hadoop-aipnlp
+queue = root.zw05_training_cluster.hadoop-aipnlp.llm_second
+
+[roles]
+worker.script = bash run_rt_gpu.sh
+workers = 1
+worker.memory = 200000
+worker.vcore = 32
+worker.gcores80g = 1
+worker.ports = 1
+
+[am]
+afo.app.am.resource.mb = 4096
+
+[tensorboard]
+with.tensor.board = false
+
+[docker]
+afo.docker.image.name = registry-offlinebiz.sankuai.com/custom_prod/com.sankuai.phxmlp.mtjupyter.singleuser/hdp-mlp_training_cuda12.2_python2.7_glibc2.28_636c2ca6
+
+[data]
+afo.data.prefetch = false
+
+[failover]
+afo.app.support.engine.failover = false
+afo.role.worker.task.attempt.max.retry = 0
+
+[others]
+afo.data.shm.buffer.size = 300240
+afo.app.env.YARN_CONTAINER_RUNTIME_DOCKER_SHM_SIZE_BYTES = 68719476736
+afo.role.worker.env.YARN_CONTAINER_RUNTIME_DOCKER_SHM_SIZE_BYTES = 68719476736
+afo.app.env.YARN_CONTAINER_RUNTIME_DOCKER_ULIMITS = memlock=-1
+afo.docker.rw.volume.paths = /cfs/hadoop-aipnlp:/cfs/hadoop-aipnlp,/mnt/dolphinfs/hdd_pool/docker/user/hadoop-aipnlp:/mnt/dolphinfs/hdd_pool/docker/user/hadoop-aipnlp
+afo.network.mode = RDMA
+with_requirements = false
+afo.afo-base.image.version = llm_sup
+afo.dolphinfs.otherusers = hadoop-aipnlp,hadoop-mlp-ckpt
+afo.use.hdfs.fuse = true
+afo.use.hdfs.fuse.subpath = user:/mnt/hdfs/user,zw04mlnn01:/mnt/hdfs/zw04mlnn01
+afo.use.hdfs.fuse.readonly = false
+# --- RT experiment knobs (read by run_rt_gpu.sh) ---
+afo.app.env.RT_CONDA_BIN = /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/miniforge3/envs/rtgpu/bin
+# FULL run: Stage-1 gate (re-confirms depth helps) THEN Stage-2 recurrence matrix.
+# RT_STAGE1_ONLY is NOT set -> on gate PASS the driver flows into the matrix.
+afo.app.env.RT_TASK = lm
+afo.app.env.RT_LM_MAX_BYTES = 64000000
+afo.app.env.RT_TRAIN_LENS = 128,192,256,384,512
+afo.app.env.RT_EVAL_LEN = 1024
+afo.app.env.RT_WIDTH = 512
+afo.app.env.RT_HEADS = 8
+afo.app.env.RT_BS = 48
+afo.app.env.RT_EVAL_BS = 128
+afo.app.env.RT_STEPS = 8000
+afo.app.env.RT_DEPTHS = 6,12,18
+afo.app.env.RT_DEPTH_MARGIN = 0.05
+afo.app.env.RT_DEPTH_SLACK = 0.02
+# Stage-2 recurrence matrix at L12 (depth where the gate showed a clear bpb drop).
+afo.app.env.RT_MATRIX_LAYER = 12
+# R{1,2} this round (R4 already shown to compound the rt_rope RoPE conflict, and
+# is the memory/time-heaviest cell); priority is the nope_recurrent/lrt_gated fix
+# comparison. Can re-add 4 once the full table is in hand.
+afo.app.env.RT_MATRIX_ROUNDS = 1,2
+afo.app.env.RT_COMPILE = 0

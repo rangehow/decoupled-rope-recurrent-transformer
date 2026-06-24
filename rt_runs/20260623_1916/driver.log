@@ -1,0 +1,8 @@
+[19:16:29] device=cuda torch=2.5.1+cu121 gpus=1
+[19:16:29] task=lm(corpus=site-packages,64MB) train_lens=128,192,256,384,512 eval_len=1024 width=512 steps=8000
+[19:16:29] === STAGE 1: depth control (mandatory gate) ===
+[19:25:24]   baseline L6   ood_bpb=1.0962 params=19.1M (464.8s)
+[19:42:13]   baseline L12  ood_bpb=1.0338 params=38.0M (904.7s)
+[20:07:17]   baseline L18  ood_bpb=1.0144 params=56.9M (1347.8s)
+[20:07:17]   -> ood_bpb [1.0962, 1.0338, 1.0144] | gain=0.0819 (need >=0.05) monotonic=True => PASS
+[20:07:17] stage1_only set — stopping after depth control.

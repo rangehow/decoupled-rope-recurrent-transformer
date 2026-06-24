@@ -1,0 +1,33 @@
+{
+  "stage": "equal_steps_confound",
+  "results": [
+    {
+      "variant": "baseline",
+      "n_layer": 12,
+      "R": 1,
+      "W": 0,
+      "fw": 1.0,
+      "steps": 8000,
+      "params": 38010880,
+      "wall_s": 695.7,
+      "metric_name": "ood_bpb",
+      "metric": 1.0487779640361479,
+      "metric_better": "lower",
+      "ood_bpb": 1.0487779640361479
+    },
+    {
+      "variant": "nope_recurrent",
+      "n_layer": 12,
+      "R": 1,
+      "W": 0,
+      "fw": 1.0,
+      "steps": 8000,
+      "params": 50593792,
+      "wall_s": 2729.0,
+      "metric_name": "ood_bpb",
+      "metric": 1.0417491943291202,
+      "metric_better": "lower",
+      "ood_bpb": 1.0417491943291202
+    }
+  ]
+}

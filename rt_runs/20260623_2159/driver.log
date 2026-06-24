@@ -1,0 +1,13 @@
+[21:59:59] device=cuda torch=2.5.1+cu121 gpus=1
+[21:59:59] task=lm(corpus=site-packages,64MB) train_lens=128,192,256,384,512 eval_len=1024 width=512 steps=8000
+[21:59:59] === STAGE 1: depth control (mandatory gate) ===
+[22:06:14]   baseline L6   ood_bpb=1.1078 params=19.1M (358.6s)
+[22:18:02]   baseline L12  ood_bpb=1.0497 params=38.0M (698.2s)
+[22:35:37]   baseline L18  ood_bpb=1.0265 params=56.9M (1039.1s)
+[22:35:37]   -> ood_bpb [1.1078, 1.0497, 1.0265] | gain=0.0813 (need >=0.05) monotonic=True => PASS
+[22:35:37] === STAGE 2: recurrence matrix (matched-compute) ===
+[22:47:25]   baseline L12 ood_bpb=1.0487 (697.9s)
+[23:04:11]   rt_rope          R1/W0 steps 2667 ood_bpb=1.1746 (968.5s)
+[23:21:58]   rt_rope          R2/W0 steps 1600 ood_bpb=1.3221 (1012.5s)
+[23:40:41]   rt_rope          R2/W2 steps 1600 ood_bpb=1.2463 (1068.5s)
+[23:59:57]   rt_rope          R4/W0 steps  889 ood_bpb=1.7131 (1067.1s)

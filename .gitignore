@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# per-run container stdout (verbose duplicate of driver.log); driver.log + JSON kept
+rt_runs/**/stdout.log
+.ghtok
+
+.tofu/
+.tofu_trash/

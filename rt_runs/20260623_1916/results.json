@@ -1,0 +1,101 @@
+{
+  "args": {
+    "task": "lm",
+    "cycle_k": 12,
+    "lm_corpus_root": "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/miniforge3/envs/rtgpu/bin/../lib/python3.12/site-packages",
+    "lm_max_bytes": 64000000,
+    "lm_eval_batches": 40,
+    "train_lens": "128,192,256,384,512",
+    "eval_len": 1024,
+    "n_embd": 512,
+    "n_head": 8,
+    "bs": 64,
+    "eval_bs": 1024,
+    "steps": 8000,
+    "lr": 0.0003,
+    "weight_decay": 0.1,
+    "horizon_thresh": 0.7,
+    "seed": 0,
+    "amp": true,
+    "compile": false,
+    "depths": "6,12,18",
+    "depth_margin": 0.05,
+    "depth_slack": 0.02,
+    "matrix_layer": 12,
+    "matrix_rounds": "1,2,4",
+    "matrix_variants": "baseline,rt_rope,nope_recurrent,lrt_gated",
+    "subsets": 2,
+    "final_loss_weight": 1.0,
+    "force_stage2": false,
+    "stage1_only": true,
+    "smoke": false,
+    "out_dir": "/tmp/rt_runs/20260623_1916"
+  },
+  "device": "cuda",
+  "stage1": {
+    "stage": "depth_control",
+    "task": "lm",
+    "depths": [
+      6,
+      12,
+      18
+    ],
+    "metric_name": "ood_bpb",
+    "metric_better": "lower",
+    "metrics": [
+      1.0962062162294048,
+      1.0338487767765316,
+      1.0143556203425832
+    ],
+    "shallow_metric": 1.0962062162294048,
+    "deep_metric": 1.0143556203425832,
+    "gain": 0.08185059588682164,
+    "margin_required": 0.05,
+    "monotonic": true,
+    "passed": true,
+    "results": [
+      {
+        "variant": "baseline",
+        "n_layer": 6,
+        "R": 1,
+        "W": 0,
+        "fw": 1.0,
+        "steps": 8000,
+        "params": 19136512,
+        "wall_s": 464.8,
+        "metric_name": "ood_bpb",
+        "metric": 1.0962062162294048,
+        "metric_better": "lower",
+        "ood_bpb": 1.0962062162294048
+      },
+      {
+        "variant": "baseline",
+        "n_layer": 12,
+        "R": 1,
+        "W": 0,
+        "fw": 1.0,
+        "steps": 8000,
+        "params": 38010880,
+        "wall_s": 904.7,
+        "metric_name": "ood_bpb",
+        "metric": 1.0338487767765316,
+        "metric_better": "lower",
+        "ood_bpb": 1.0338487767765316
+      },
+      {
+        "variant": "baseline",
+        "n_layer": 18,
+        "R": 1,
+        "W": 0,
+        "fw": 1.0,
+        "steps": 8000,
+        "params": 56885248,
+        "wall_s": 1347.8,
+        "metric_name": "ood_bpb",
+        "metric": 1.0143556203425832,
+        "metric_better": "lower",
+        "ood_bpb": 1.0143556203425832
+      }
+    ]
+  }
+}

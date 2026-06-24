@@ -1,0 +1,8 @@
+[15:58:48] device=cuda torch=2.5.1+cu121 gpus=1
+[15:58:48] task=cycle(k=12) train_lens=64,96,128,192,256 eval_len=512 width=512 steps=20000
+[15:58:48] === STAGE 1: depth control (mandatory gate) ===
+[16:24:04]   baseline L6   horizon=154 ood_acc=0.461 params=18.9M (1511.9s)
+[17:13:40]   baseline L12  horizon=102 ood_acc=0.388 params=37.8M (2975.5s)
+[18:27:42]   baseline L18  horizon=107 ood_acc=0.398 params=56.6M (4441.7s)
+[18:27:42]   -> horizons [154, 102, 107] | gain=-47 (need >=2) monotonic=False => FAIL
+[18:27:42] stage1_only set — stopping after depth control.

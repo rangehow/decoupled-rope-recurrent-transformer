@@ -1,0 +1,146 @@
+[15:58:35] ==========================================
+[15:58:35] Recurrent Transformer — GPU experiment
+[15:58:35]   date : Tue Jun 23 15:58:35 CST 2026
+[15:58:35]   host : psx4wjbxro4a6ig1-worker-0
+[15:58:35]   gpus : 1
+[15:58:35] ==========================================
+[15:58:35]     GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-c1250504-c12d-7f03-0b03-6c01ef73ccb8)
+[15:58:35]   PYTHONPATH (private) : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/FDP/op2_site_libs
+[15:58:35]   python : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/miniforge3/envs/rtgpu/bin/python3  (Python 3.12.3)
+[15:58:40]     torch 2.5.1+cu121 cuda 12.1
+[15:58:40]     cuda available: True device_count: 1
+[15:58:45]   local out   : /tmp/rt_runs/20260623_1558
+[15:58:45]   durable out : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260623_1558
+[15:58:45]   RT_STAGE1_ONLY=1 -> depth-control gate only, Stage 2 will NOT run
+[15:58:45] ── launching gpu_experiment.py (Stage-1 gate enforced) ──
+[18:27:43] ── gpu_experiment.py rc=0 ──
+[18:27:43] ── copying outputs to dolphinfs ──
+[18:27:43]   durable results: /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260623_1558
+[18:27:43] ── done. overall rc=0 ──
+[18:45:49] ==========================================
+[18:45:49] Recurrent Transformer — GPU experiment
+[18:45:49]   date : Tue Jun 23 18:45:49 CST 2026
+[18:45:49]   host : psx3wqoxro5z28pd-worker-0
+[18:45:49]   gpus : 1
+[18:45:49] ==========================================
+[18:45:49]     GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-dd97a4d1-c982-8245-1978-6ca11a9a2673)
+[18:45:49]   PYTHONPATH (private) : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/FDP/op2_site_libs
+[18:45:49]   python : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/miniforge3/envs/rtgpu/bin/python3  (Python 3.12.3)
+[18:45:53]     torch 2.5.1+cu121 cuda 12.1
+[18:45:53]     cuda available: True device_count: 1
+[18:45:58]   local out   : /tmp/rt_runs/20260623_1845
+[18:45:58]   durable out : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260623_1845
+[18:45:58]   RT_STAGE1_ONLY=1 -> depth-control gate only, Stage 2 will NOT run
+[18:45:58]   RT_COMPILE=1 -> torch.compile enabled
+[18:45:58] ── launching gpu_experiment.py (Stage-1 gate enforced) ──
+[18:46:31] ── gpu_experiment.py rc=1 ──
+[18:46:31] ── copying outputs to dolphinfs ──
+[18:46:31]   durable results: /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260623_1845
+[18:46:31] ── done. overall rc=1 ──
+[19:02:56] ==========================================
+[19:02:56] Recurrent Transformer — GPU experiment
+[19:02:56]   date : Tue Jun 23 19:02:56 CST 2026
+[19:02:56]   host : psx50v6xro4a6ig1-worker-0
+[19:02:56]   gpus : 1
+[19:02:56] ==========================================
+[19:02:56]     GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-5c33280c-d9bc-5797-5583-d59f4cf27b9a)
+[19:02:56]   PYTHONPATH (private) : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/FDP/op2_site_libs
+[19:02:58]   python : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/miniforge3/envs/rtgpu/bin/python3  (Python 3.12.3)
+[19:03:04]     torch 2.5.1+cu121 cuda 12.1
+[19:03:04]     cuda available: True device_count: 1
+[19:03:08]   local out   : /tmp/rt_runs/20260623_1903
+[19:03:08]   durable out : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260623_1903
+[19:03:08]   RT_STAGE1_ONLY=1 -> depth-control gate only, Stage 2 will NOT run
+[19:03:08] ── launching gpu_experiment.py (Stage-1 gate enforced) ──
+[19:16:10] ==========================================
+[19:16:10] Recurrent Transformer — GPU experiment
+[19:16:10]   date : Tue Jun 23 19:16:10 CST 2026
+[19:16:10]   host : psx50v6xro4a6ig1-worker-0
+[19:16:10]   gpus : 1
+[19:16:10] ==========================================
+[19:16:10]     GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-dc7f4c8c-4ef5-565d-f589-cca4283e1109)
+[19:16:10]   PYTHONPATH (private) : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/FDP/op2_site_libs
+[19:16:10]   python : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/miniforge3/envs/rtgpu/bin/python3  (Python 3.12.3)
+[19:16:16]     torch 2.5.1+cu121 cuda 12.1
+[19:16:16]     cuda available: True device_count: 1
+[19:16:22]   local out   : /tmp/rt_runs/20260623_1916
+[19:16:22]   durable out : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260623_1916
+[19:16:22]   RT_STAGE1_ONLY=1 -> depth-control gate only, Stage 2 will NOT run
+[19:16:22] ── launching gpu_experiment.py (Stage-1 gate enforced) ──
+[20:07:18] ── gpu_experiment.py rc=0 ──
+[20:07:18] ── copying outputs to dolphinfs ──
+[20:07:18]   durable results: /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260623_1916
+[20:07:18] ── done. overall rc=0 ──
+[20:12:48] ==========================================
+[20:12:48] Recurrent Transformer — GPU experiment
+[20:12:48]   date : Tue Jun 23 20:12:48 CST 2026
+[20:12:48]   host : psx52u0xro4a6ig1-worker-0
+[20:12:48]   gpus : 1
+[20:12:48] ==========================================
+[20:12:48]     GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-06c58973-091d-2928-8ba5-62314ff49d65)
+[20:12:48]   PYTHONPATH (private) : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/FDP/op2_site_libs
+[20:12:48]   python : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/miniforge3/envs/rtgpu/bin/python3  (Python 3.12.3)
+[20:12:53]     torch 2.5.1+cu121 cuda 12.1
+[20:12:53]     cuda available: True device_count: 1
+[20:12:57]   local out   : /tmp/rt_runs/20260623_2012
+[20:12:57]   durable out : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260623_2012
+[20:12:57] ── launching gpu_experiment.py (Stage-1 gate enforced) ──
+[21:49:04] ── gpu_experiment.py rc=1 ──
+[21:49:04] ── copying outputs to dolphinfs ──
+[21:49:04]   durable results: /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260623_2012
+[21:49:04] ── done. overall rc=1 ──
+[21:59:45] ==========================================
+[21:59:45] Recurrent Transformer — GPU experiment
+[21:59:45]   date : Tue Jun 23 21:59:45 CST 2026
+[21:59:45]   host : psx54k2xro4a6ig1-worker-0
+[21:59:45]   gpus : 1
+[21:59:45] ==========================================
+[21:59:45]     GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-5e151052-2a5f-315d-b09d-752296112908)
+[21:59:45]   PYTHONPATH (private) : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/FDP/op2_site_libs
+[21:59:45]   python : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/miniforge3/envs/rtgpu/bin/python3  (Python 3.12.3)
+[21:59:50]     torch 2.5.1+cu121 cuda 12.1
+[21:59:50]     cuda available: True device_count: 1
+[21:59:53]   local out   : /tmp/rt_runs/20260623_2159
+[21:59:53]   durable out : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260623_2159
+[21:59:53] ── launching gpu_experiment.py (Stage-1 gate enforced) ──
+[23:59:59] ── gpu_experiment.py rc=1 ──
+[00:00:00] ── copying outputs to dolphinfs ──
+[00:00:00]   durable results: /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260623_2159
+[00:00:00] ── done. overall rc=1 ──
+[00:18:56] ==========================================
+[00:18:56] Recurrent Transformer — GPU experiment
+[00:18:56]   date : Wed Jun 24 00:18:56 CST 2026
+[00:18:56]   host : psx56y5xro4a6ig1-worker-0
+[00:18:56]   gpus : 1
+[00:18:56] ==========================================
+[00:18:56]     GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-3af3bf52-fe04-9927-56d3-c9d9395564bd)
+[00:18:56]   PYTHONPATH (private) : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/FDP/op2_site_libs
+[00:18:56]   python : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/miniforge3/envs/rtgpu/bin/python3  (Python 3.12.3)
+[00:19:01]     torch 2.5.1+cu121 cuda 12.1
+[00:19:01]     cuda available: True device_count: 1
+[00:19:05]   local out   : /tmp/rt_runs/20260624_0019
+[00:19:05]   durable out : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260624_0019
+[00:19:05] ── launching gpu_experiment.py (Stage-1 gate enforced) ──
+[03:39:59] ── gpu_experiment.py rc=0 ──
+[03:39:59] ── copying outputs to dolphinfs ──
+[03:39:59]   durable results: /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260624_0019
+[03:39:59] ── done. overall rc=0 ──
+[10:06:54] ==========================================
+[10:06:54] Recurrent Transformer — GPU experiment
+[10:06:54]   date : Wed Jun 24 10:06:54 CST 2026
+[10:06:54]   host : psx5at2xro4a6ig1-worker-0
+[10:06:54]   gpus : 1
+[10:06:54] ==========================================
+[10:06:54]     GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-a73a595a-7027-0a93-1c72-bf11e451e39b)
+[10:06:54]   PYTHONPATH (private) : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/FDP/op2_site_libs
+[10:06:54]   python : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/miniforge3/envs/rtgpu/bin/python3  (Python 3.12.3)
+[10:06:59]     torch 2.5.1+cu121 cuda 12.1
+[10:06:59]     cuda available: True device_count: 1
+[10:07:04]   local out   : /tmp/rt_runs/20260624_1007
+[10:07:04]   durable out : /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260624_1007
+[10:07:04]   RT_EQUAL_STEPS=1 -> Stage 2 = equal-steps confound (baseline vs nope_recurrent R1)
+[10:07:04] ── launching gpu_experiment.py (Stage-1 gate enforced) ──
+[11:40:28] ── gpu_experiment.py rc=0 ──
+[11:40:28] ── copying outputs to dolphinfs ──
+[11:40:28]   durable results: /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/recurrent_transformer/rt_runs/20260624_1007
+[11:40:28] ── done. overall rc=0 ──

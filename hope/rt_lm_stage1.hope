@@ -1,0 +1,67 @@
+[base]
+type = ml-easy-job
+
+[resource]
+usergroup = hadoop-aipnlp
+queue = root.zw05_training_cluster.hadoop-aipnlp.llm_second
+
+[roles]
+worker.script = bash run_rt_gpu.sh
+workers = 1
+worker.memory = 200000
+worker.vcore = 32
+worker.gcores80g = 1
+worker.ports = 1
+
+[am]
+afo.app.am.resource.mb = 4096
+
+[tensorboard]
+with.tensor.board = false
+
+[docker]
+afo.docker.image.name = registry-offlinebiz.sankuai.com/custom_prod/com.sankuai.phxmlp.mtjupyter.singleuser/hdp-mlp_training_cuda12.2_python2.7_glibc2.28_636c2ca6
+
+[data]
+afo.data.prefetch = false
+
+[failover]
+afo.app.support.engine.failover = false
+afo.role.worker.task.attempt.max.retry = 0
+
+[others]
+afo.data.shm.buffer.size = 300240
+afo.app.env.YARN_CONTAINER_RUNTIME_DOCKER_SHM_SIZE_BYTES = 68719476736
+afo.role.worker.env.YARN_CONTAINER_RUNTIME_DOCKER_SHM_SIZE_BYTES = 68719476736
+afo.app.env.YARN_CONTAINER_RUNTIME_DOCKER_ULIMITS = memlock=-1
+afo.docker.rw.volume.paths = /cfs/hadoop-aipnlp:/cfs/hadoop-aipnlp,/mnt/dolphinfs/hdd_pool/docker/user/hadoop-aipnlp:/mnt/dolphinfs/hdd_pool/docker/user/hadoop-aipnlp
+afo.network.mode = RDMA
+with_requirements = false
+afo.afo-base.image.version = llm_sup
+afo.dolphinfs.otherusers = hadoop-aipnlp,hadoop-mlp-ckpt
+afo.use.hdfs.fuse = true
+afo.use.hdfs.fuse.subpath = user:/mnt/hdfs/user,zw04mlnn01:/mnt/hdfs/zw04mlnn01
+afo.use.hdfs.fuse.readonly = false
+# --- RT experiment knobs (read by run_rt_gpu.sh) ---
+afo.app.env.RT_CONDA_BIN = /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/miniforge3/envs/rtgpu/bin
+# STAGE-1 ONLY depth-control gate; verdict read by a human before any matrix spend.
+afo.app.env.RT_STAGE1_ONLY = 1
+# Real-LM byte next-token task: metric = OOD bits-per-byte (LOWER is better).
+afo.app.env.RT_TASK = lm
+# corpus = the env's python source (~86MB real text), present on the mount.
+afo.app.env.RT_LM_MAX_BYTES = 64000000
+# train on short windows, eval bpb at a LONGER (OOD) window.
+afo.app.env.RT_TRAIN_LENS = 128,192,256,384,512
+afo.app.env.RT_EVAL_LEN = 1024
+afo.app.env.RT_WIDTH = 512
+afo.app.env.RT_HEADS = 8
+afo.app.env.RT_BS = 64
+afo.app.env.RT_STEPS = 8000
+afo.app.env.RT_DEPTHS = 6,12,18
+# bpb metric: deepest must beat shallowest by >= 0.05 bits/byte, near-monotonic.
+afo.app.env.RT_DEPTH_MARGIN = 0.05
+afo.app.env.RT_DEPTH_SLACK = 0.02
+# torch.compile disabled: the cuda12.2 image's Triton/Inductor can't gcc-build its
+# CUDA helper (missing dev headers). TF32 + on-device data + fused SDPA already
+# carry the throughput win; compile added little and crashed the run.
+afo.app.env.RT_COMPILE = 0

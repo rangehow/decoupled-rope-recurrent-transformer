@@ -1,0 +1,66 @@
+{
+  "stage": "depth_control",
+  "task": "lm",
+  "depths": [
+    6,
+    12,
+    18
+  ],
+  "metric_name": "ood_bpb",
+  "metric_better": "lower",
+  "metrics": [
+    1.0938350656245617,
+    1.0382956784353128,
+    1.0187835845617215
+  ],
+  "shallow_metric": 1.0938350656245617,
+  "deep_metric": 1.0187835845617215,
+  "gain": 0.07505148106284021,
+  "margin_required": 0.05,
+  "monotonic": true,
+  "passed": true,
+  "results": [
+    {
+      "variant": "baseline",
+      "n_layer": 6,
+      "R": 1,
+      "W": 0,
+      "fw": 1.0,
+      "steps": 8000,
+      "params": 19136512,
+      "wall_s": 468.2,
+      "metric_name": "ood_bpb",
+      "metric": 1.0938350656245617,
+      "metric_better": "lower",
+      "ood_bpb": 1.0938350656245617
+    },
+    {
+      "variant": "baseline",
+      "n_layer": 12,
+      "R": 1,
+      "W": 0,
+      "fw": 1.0,
+      "steps": 8000,
+      "params": 38010880,
+      "wall_s": 913.3,
+      "metric_name": "ood_bpb",
+      "metric": 1.0382956784353128,
+      "metric_better": "lower",
+      "ood_bpb": 1.0382956784353128
+    },
+    {
+      "variant": "baseline",
+      "n_layer": 18,
+      "R": 1,
+      "W": 0,
+      "fw": 1.0,
+      "steps": 8000,
+      "params": 56885248,
+      "wall_s": 1360.7,
+      "metric_name": "ood_bpb",
+      "metric": 1.0187835845617215,
+      "metric_better": "lower",
+      "ood_bpb": 1.0187835845617215
+    }
+  ]
+}

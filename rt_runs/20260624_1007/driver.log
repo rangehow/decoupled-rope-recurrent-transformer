@@ -1,0 +1,11 @@
+[10:07:09] device=cuda torch=2.5.1+cu121 gpus=1
+[10:07:09] task=lm(corpus=site-packages,64MB) train_lens=128,192,256,384,512 eval_len=1024 width=512 steps=8000
+[10:07:09] === STAGE 1: depth control (mandatory gate) ===
+[10:13:24]   baseline L6   ood_bpb=1.1078 params=19.1M (356.3s)
+[10:25:12]   baseline L12  ood_bpb=1.0500 params=38.0M (695.7s)
+[10:42:44]   baseline L18  ood_bpb=1.0280 params=56.9M (1035.8s)
+[10:42:44]   -> ood_bpb [1.1078, 1.05, 1.028] | gain=0.0798 (need >=0.05) monotonic=True => PASS
+[10:42:44] === STAGE 2 (EQUAL-STEPS confound check): baseline vs nope_recurrent R1, both 8000 steps ===
+[10:54:31]   baseline         R1/W0 steps 8000 ood_bpb=1.0488 (695.7s)
+[11:40:28]   nope_recurrent   R1/W0 steps 8000 ood_bpb=1.0417 (2729.0s)
+[11:40:28] done.

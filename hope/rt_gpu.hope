@@ -1,0 +1,58 @@
+[base]
+type = ml-easy-job
+
+[resource]
+usergroup = hadoop-aipnlp
+queue = root.zw05_training_cluster.hadoop-aipnlp.llm_second
+
+[roles]
+worker.script = bash run_rt_gpu.sh
+workers = 1
+worker.memory = 200000
+worker.vcore = 32
+worker.gcores80g = 1
+worker.ports = 1
+
+[am]
+afo.app.am.resource.mb = 4096
+
+[tensorboard]
+with.tensor.board = false
+
+[docker]
+afo.docker.image.name = registry-offlinebiz.sankuai.com/custom_prod/com.sankuai.phxmlp.mtjupyter.singleuser/hdp-mlp_training_cuda12.2_python2.7_glibc2.28_636c2ca6
+
+[data]
+afo.data.prefetch = false
+
+[failover]
+afo.app.support.engine.failover = false
+afo.role.worker.task.attempt.max.retry = 0
+
+[others]
+afo.data.shm.buffer.size = 300240
+afo.app.env.YARN_CONTAINER_RUNTIME_DOCKER_SHM_SIZE_BYTES = 68719476736
+afo.role.worker.env.YARN_CONTAINER_RUNTIME_DOCKER_SHM_SIZE_BYTES = 68719476736
+afo.app.env.YARN_CONTAINER_RUNTIME_DOCKER_ULIMITS = memlock=-1
+afo.docker.rw.volume.paths = /cfs/hadoop-aipnlp:/cfs/hadoop-aipnlp,/mnt/dolphinfs/hdd_pool/docker/user/hadoop-aipnlp:/mnt/dolphinfs/hdd_pool/docker/user/hadoop-aipnlp
+afo.network.mode = RDMA
+with_requirements = false
+afo.afo-base.image.version = llm_sup
+afo.dolphinfs.otherusers = hadoop-aipnlp,hadoop-mlp-ckpt
+afo.use.hdfs.fuse = true
+afo.use.hdfs.fuse.subpath = user:/mnt/hdfs/user,zw04mlnn01:/mnt/hdfs/zw04mlnn01
+afo.use.hdfs.fuse.readonly = false
+# --- RT experiment knobs (read by run_rt_gpu.sh) ---
+# Point this at a CUDA-enabled torch conda env on dolphinfs (NOT the CPU tofu env).
+afo.app.env.RT_CONDA_BIN = /mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp/INS/ruanjunhao04/miniforge3/envs/rtgpu/bin
+afo.app.env.RT_CYCLE_K = 12
+afo.app.env.RT_TRAIN_LENS = 64,96,128,192,256
+afo.app.env.RT_EVAL_LEN = 512
+afo.app.env.RT_WIDTH = 512
+afo.app.env.RT_HEADS = 8
+afo.app.env.RT_BS = 128
+afo.app.env.RT_STEPS = 20000
+afo.app.env.RT_DEPTHS = 6,12,18
+afo.app.env.RT_DEPTH_MARGIN = 2
+afo.app.env.RT_MATRIX_LAYER = 12
+afo.app.env.RT_MATRIX_ROUNDS = 1,2,4
